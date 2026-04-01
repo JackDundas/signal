@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: signal-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Set these in the Render dashboard after connecting Neon + Upstash
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string here
+      - key: REDIS_URL
+        sync: false          # paste your Upstash Redis URL here
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false          # paste your Groq API key here
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: ALLOWED_ORIGINS
+        sync: false          # paste your Vercel URL here, e.g. https://signal.vercel.app

@@ -5,7 +5,7 @@ from loguru import logger
 
 from app.core.config import get_settings
 from app.db.base import engine, Base
-from app.api import news, analysis, greeks, market, watchlist, alerts
+from app.api import news, analysis, greeks, market, watchlist, alerts, risk
 from app.api import settings as settings_router
 
 cfg = get_settings()
@@ -46,6 +46,7 @@ app.include_router(market.router,          prefix=cfg.api_prefix)
 app.include_router(watchlist.router,       prefix=cfg.api_prefix)
 app.include_router(alerts.router,          prefix=cfg.api_prefix)
 app.include_router(settings_router.router, prefix=cfg.api_prefix)
+app.include_router(risk.router,            prefix=cfg.api_prefix)
 
 
 @app.get("/health")

@@ -95,4 +95,29 @@ export const alertsApi = {
   dismiss: (id: string) => api.delete(`/alerts/${id}`),
 }
 
+// ─── Risk ─────────────────────────────────────────────────────────────────────
+
+export const riskApi = {
+  getYieldCurve: () => api.get("/risk/yield-curve"),
+
+  calculateGreeks: (params: {
+    spot: number; strike: number; days_to_expiry: number
+    risk_free_rate?: number; volatility: number
+    option_type?: "call" | "put"; quantity?: number
+  }) => api.post("/risk/greeks", params),
+
+  runMonteCarlo: (params: {
+    tickers: string[]; weights: number[]
+    horizon_days?: number; n_simulations?: number; confidence?: number
+  }) => api.post("/risk/monte-carlo", params),
+
+  calculateVar: (params: {
+    tickers: string[]; weights: number[]; confidence?: number
+  }) => api.post("/risk/var", params),
+
+  runStressTest: (params: {
+    tickers: string[]; weights: number[]
+  }) => api.post("/risk/stress-test", params),
+}
+
 export default api
